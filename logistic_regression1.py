@@ -9,10 +9,15 @@ df.loc[df["target"] > 1, "target"] = 1
 
 x = np.array(df.drop(columns=["target"]))
 y = np.array(df["target"])
-X_train = np.array(x[:237])
-y_train = np.array(y[:237])
-X_test = np.array(x[237:])
-y_test = np.array(y[237:])
+rng = np.random.default_rng(seed=1)
+index = np.arange(0, len(x))
+x = x[index]
+y = y[index]
+
+X_train = np.array(x[:178])
+y_train = np.array(y[:178])
+X_test = np.array(x[178:])
+y_test = np.array(y[178:])
 
 m = np.array(np.mean(X_train, axis=0))
 d = np.array(np.std(X_train, axis=0))
