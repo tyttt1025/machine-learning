@@ -22,16 +22,6 @@ for _ in range(320000):
     pred_y = w*x + b
     e = np.sum(np.square(y - pred_y)) / len(pred_y)
 
-    w += h
-    pred_y = w*x + b
-    nw_e = np.sum(np.square(y - pred_y)) / len(pred_y)
-    w -= h
-
-    b += h
-    pred_y = w*x + b
-    nb_e = np.sum(np.square(y - pred_y)) / len(pred_y)
-    b -= h 
-
     gw = -2 * np.mean(x * (y - pred_y))
     gb = -2 * np.mean(y - pred_y)
     w = w - (lr * gw)
