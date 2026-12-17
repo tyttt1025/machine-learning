@@ -2,7 +2,7 @@ import pandas as pd
 import numpy as np
 
 df = pd.read_csv("agaricus-lepiota.data")
-df.sample(frac=1, random_state=42)
+df = df.sample(frac=1, random_state=42)
 x = df.drop(columns=["p"]).columns
 y = np.array(df["p"])
 
