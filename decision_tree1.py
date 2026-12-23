@@ -94,19 +94,20 @@ def predict(tree, row):
     else:
         return branch
 
-right = 0
-class_index = {
-    "e": 0,
-    "p": 1
-}
-confusion_matrix = np.zeros((2, 2), dtype=np.int_)
-tree = build_tree(train_df, x)
-for d in range(len(test_df)):
-    prediction = predict(tree, test_df.iloc[d])
-    actual = test_df["p"].iloc[d]
-    if prediction == actual:
-        right += 1
-    confusion_matrix[class_index[prediction]][class_index[actual]] += 1
-print(right / len(test_df))
-print(tree)
-print(confusion_matrix)
+if __name__ == "__main__":
+    right = 0
+    class_index = {
+        "e": 0,
+        "p": 1
+    }
+    confusion_matrix = np.zeros((2, 2), dtype=np.int_)
+    tree = build_tree(train_df, x)
+    for d in range(len(test_df)):
+        prediction = predict(tree, test_df.iloc[d])
+        actual = test_df["p"].iloc[d]
+        if prediction == actual:
+            right += 1
+        confusion_matrix[class_index[prediction]][class_index[actual]] += 1
+    print(right / len(test_df))
+    print(tree)
+    print(confusion_matrix)
