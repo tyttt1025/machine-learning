@@ -3,7 +3,9 @@ import numpy as np
 from sklearn.metrics import confusion_matrix
 from decision_tree1 import (gini_impurity, split, best_feature, predict)
 
-df = pd.read_csv("agaricus-lepiota.data")
+df = pd.read_csv("agaricus-lepiota.data", header=None)
+columns = ["p", "cap-shape", "cap-surface", "cap-color", "bruises", "odor", "gill-attachment", "gill-spacing", "gill-size","gill-color", "stalk-shape", "stalk-root", "stalk-surface-above-ring", "stalk-surface-below-ring", "stalk-color-above-ring","stalk-color-below-ring", "veil-type", "veil-color", "ring-number", "ring-type", "spore-print-color", "population", "habitat"]
+df.columns = columns
 df = df.sample(frac=1, random_state=42)
 x = df.drop(columns=["p"])
 y = np.array(df["p"])
